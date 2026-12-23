@@ -3,36 +3,352 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meyek</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>Meyek · Bishnupriya Manipuri – English Dictionary</title>
+    <meta
+      name="description"
+      content="Meyek is a Bishnupriya Manipuri – English dictionary for Android that works both ways. Offline, in Bengali script and Roman letters, with no ads and no tracking."
+    />
+    <meta name="theme-color" content="#0e7c74" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b5952" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Meyek · Bishnupriya Manipuri – English Dictionary" />
+    <meta
+      property="og:description"
+      content="A Bishnupriya Manipuri – English dictionary for Android that works both ways. Offline, with no ads and no tracking."
+    />
+    <meta
+      property="og:image"
+      content="https://ringku1.github.io/bm-dictionary-updates/assets/share.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main>
-      <h1>Meyek</h1>
-      <p>
-        Meyek (মেয়েক) is a Bishnupriya Manipuri – English dictionary for Android. It works both
-        ways: look up a Bishnupriya Manipuri word, in Bengali script or in Roman letters, and
-        read its meaning in English, or type an English word and find the Bishnupriya Manipuri words
-        for it. It works fully offline.
-      </p>
-      <p>
-        You can also browse the words by letter, open a word of the day or a random word, and keep
-        favorites and a history. The interface is in English and Bengali.
-      </p>
-      <p>
-        The words and meanings come from the book
-        <em>Bishnupriya Manipuri to English Dictionary</em> by Dr. Kali Prasad Sinha.
-      </p>
-      <p>
-        Found a wrong word or meaning? Open the word in the app and tap
-        <strong>Report an error in this word</strong>, or write to
-        <a href="mailto:ringkuxinha@gmail.com">ringkuxinha@gmail.com</a>.
-      </p>
-      <p>Meyek is published by Ringku Singha, an individual developer.</p>
-      <ul>
-        <li><a href="privacy/">Privacy policy</a></li>
-        <li><a href="support/">Support and corrections</a></li>
-      </ul>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="band">
+      <div class="wrap">
+        <nav class="nav" aria-label="Pages">
+          <a class="brand" href="./" aria-current="page">
+            <img src="assets/logo.svg" width="40" height="40" alt="" />
+            Meyek
+          </a>
+          <ul>
+            <li><a href="privacy/">Privacy</a></li>
+            <li><a href="support/">Support</a></li>
+          </ul>
+        </nav>
+        <div class="hero">
+          <div class="copy">
+            <p class="eyebrow">Dictionary app for Android</p>
+            <h1>Meyek <span lang="bn">মেয়েক</span></h1>
+            <p class="tagline">A Bishnupriya Manipuri – English Dictionary</p>
+            <p class="lead">
+              It works both ways. Look up a Bishnupriya Manipuri word, in Bengali script or in Roman
+              letters, and read its meaning in English. Or type an English word and find the
+              Bishnupriya Manipuri words for it. It works fully offline.
+            </p>
+            <div class="actions">
+              <a class="button" href="#features">
+                See what it does
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+              </a>
+              <p class="status">Coming soon on Google Play</p>
+            </div>
+            <dl class="facts">
+              <div>
+                <dt>12,000+</dt>
+                <dd>words in two scripts</dd>
+              </div>
+              <div>
+                <dt>4,000+</dt>
+                <dd>English words</dd>
+              </div>
+              <div>
+                <dt>Offline</dt>
+                <dd>no internet needed</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="phone">
+            <img
+              src="assets/shots/1-home.webp"
+              width="540"
+              height="1200"
+              alt="The home screen of Meyek: the switch between the two directions, the search field, the word of the day and the recently viewed words."
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="wrap section" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">What it does</h2>
+        <p class="section-intro">
+          Everything is inside the app: the words, their meanings and the search. Nothing to sign
+          up for, and nothing to download later.
+        </p>
+        <ul class="cards">
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
+              </svg>
+            </span>
+            <h3>Works both ways</h3>
+            <p>
+              A switch above the search field turns the dictionary around: BM → English, or
+              English → BM.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2.5" />
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9" />
+              </svg>
+            </span>
+            <h3>Two scripts</h3>
+            <p>
+              Type in Bengali script or in Roman letters. No need for diacritics: <em>kaksa</em>
+              finds <em>Kāksā</em>.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20.5 20.5-4.5-4.5" />
+              </svg>
+            </span>
+            <h3>Helps with spelling</h3>
+            <p>
+              Not sure of the spelling? Similar words are suggested as you type, in both
+              directions.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M3 3l18 18" />
+              </svg>
+            </span>
+            <h3>Fully offline</h3>
+            <p>
+              The whole dictionary is inside the app. It works without the internet, from the first
+              time you open it.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 7a4 4 0 0 0-4-4H2v15h7a3 3 0 0 1 3 3M12 7a4 4 0 0 1 4-4h6v15h-7a3 3 0 0 0-3 3M12 7v14"
+                />
+              </svg>
+            </span>
+            <h3>Browse and discover</h3>
+            <p>
+              Browse the words by letter, read the word of the day, or open a random word whenever
+              you like.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+                />
+              </svg>
+            </span>
+            <h3>Favorites and history</h3>
+            <p>
+              Mark words with a star. Your recently viewed words are one tap away, and you can
+              clear them.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+            </span>
+            <h3>English and Bengali</h3>
+            <p>
+              The interface is in English and Bengali, light or dark, and it follows your phone's
+              text size.
+            </p>
+          </li>
+          <li class="card">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3 4.5 6v5.5c0 4.7 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.8 7.5-9.5V6z" />
+                <path d="m9 12 2.2 2.2L15.2 10" />
+              </svg>
+            </span>
+            <h3>Private</h3>
+            <p>
+              No account, no ads, no tracking. Your favorites, history and searches stay on your
+              phone.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="look" aria-labelledby="look-title">
+        <div class="wrap section-head">
+          <h2 id="look-title">A look inside</h2>
+          <p class="section-intro">
+            Search in either script, read the whole entry, browse by letter and keep your favorites.
+          </p>
+        </div>
+        <ul class="shots" aria-label="Screens of the app">
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/2-search-roman.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="Search results for a word typed in Roman letters."
+                />
+              </div>
+              <figcaption>Search in Roman letters</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/3-search-bengali.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="Search results for a word typed in Bengali script."
+                />
+              </div>
+              <figcaption>Search in Bengali script</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/4-search-english.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="Search results for an English word, in the English → BM direction."
+                />
+              </div>
+              <figcaption>Search from English</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/5-word-page.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="The page of one word: the word in both scripts, its part of speech and its meaning."
+                />
+              </div>
+              <figcaption>The whole entry</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/6-browse.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="The Browse screen, with the letters to choose from."
+                />
+              </div>
+              <figcaption>Browse by letter</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/7-favorites.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="The Saved screen, with the list of favorite words."
+                />
+              </div>
+              <figcaption>Favorites</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="phone">
+                <img
+                  src="assets/shots/8-dark.webp"
+                  width="540"
+                  height="1200"
+                  loading="lazy"
+                  alt="The app in its dark appearance."
+                />
+              </div>
+              <figcaption>Dark appearance</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap section pair" aria-label="The source and corrections">
+        <article class="card book">
+          <p class="label">The source</p>
+          <h2>From the printed dictionary</h2>
+          <p>
+            The words and meanings come from the book
+            <em>Bishnupriya Manipuri to English Dictionary</em> by Dr. Kali Prasad Sinha.
+          </p>
+          <p>
+            <a
+              href="https://archive.org/details/bishupriya-manipuri-to-english-dictionary-dr.-kali-prasad-sinha/page/n7/mode/2up"
+              >Read the book online</a
+            >
+          </p>
+        </article>
+        <article class="card">
+          <h2>Found a wrong word or meaning?</h2>
+          <p>
+            Open the word in the app and tap <strong>Report an error in this word</strong>, or
+            write to <a href="mailto:ringkuxinha@gmail.com">ringkuxinha@gmail.com</a>.
+          </p>
+          <p>
+            <a class="button" href="support/">
+              Support and corrections
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </p>
+        </article>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>Meyek is published by Ringku Singha, an individual developer.</p>
+        <ul>
+          <li><a href="privacy/">Privacy policy</a></li>
+          <li><a href="support/">Support and corrections</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

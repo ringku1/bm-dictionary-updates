@@ -1,40 +1,747 @@
+/*
+ * The public pages of Meyek. The colours are the app's own (src/ui/theme.ts), light and dark.
+ * No script and no file from another site: system fonts, and the images of site/assets.
+ */
 :root {
   color-scheme: light dark;
-  --bg: #faf8f5;
-  --text: #1c1917;
-  --muted: #57534e;
-  --accent: #0f766e;
+  --bg: #eef4f6;
+  --card: #ffffff;
+  --text: #14213d;
+  --text-2: #475069;
+  --accent: #0b5b73;
+  --accent-soft: #d5efea;
+  --on-accent-soft: #1b2f6b;
+  --border: #d9e1e6;
+  --surface: #e4eaf0;
+  --brand-a: #0e7c74;
+  --brand-b: #0b5b73;
+  --brand-c: #1b2f6b;
+  --on-brand-muted: #e1f7f3;
+  --feature-a: #1b2f6b;
+  --feature-b: #172554;
+  --on-feature-muted: #e5eaf7;
+  --gold: #fcd34d;
+  --frame: #0a111c;
+  --shadow: 0 1px 2px rgb(20 33 61 / 0.06), 0 10px 30px rgb(20 33 61 / 0.08);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0e0d;
-    --text: #f5f2ec;
-    --muted: #b8b1a7;
+    --bg: #0a111c;
+    --card: #182335;
+    --text: #eef2f8;
+    --text-2: #a9b4c8;
     --accent: #5eead4;
+    --accent-soft: #17384a;
+    --on-accent-soft: #a7f3e4;
+    --border: #2a3548;
+    --surface: #131c2b;
+    --brand-a: #0b5952;
+    --brand-b: #0a4558;
+    --brand-c: #16265a;
+    --on-brand-muted: #bfe5df;
+    --frame: #2a3548;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.35);
   }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 17px/1.65 system-ui, 'Noto Sans', 'Noto Sans Bengali', sans-serif;
+  font:
+    1.0625rem/1.65 'Noto Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Noto Sans Bengali',
+    sans-serif;
 }
-main {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 2rem 1rem 4rem;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
-h1 {
-  font-size: 1.8rem;
-  line-height: 1.25;
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
 }
-h2 {
-  font-size: 1.2rem;
-  margin-top: 2rem;
+p {
+  text-wrap: pretty;
 }
 a {
   color: var(--accent);
+  text-underline-offset: 0.18em;
 }
-.muted {
-  color: var(--muted);
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.band :focus-visible,
+.book :focus-visible {
+  outline-color: var(--gold);
+}
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* The header of every page: the app's gradient with the feather behind it. */
+.band {
+  overflow: hidden;
+  border-radius: 0 0 2rem 2rem;
+  background:
+    url('assets/feather.svg') no-repeat right -5rem top 3.25rem / 18rem,
+    linear-gradient(135deg, var(--brand-a), var(--brand-b) 55%, var(--brand-c));
+  color: #ffffff;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand img {
+  border-radius: 0.65rem;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.3);
+}
+.nav ul {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav li a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: var(--on-brand-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  text-decoration: none;
+}
+.nav li a:hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #ffffff;
+}
+.nav li a[aria-current='page'] {
+  background: rgb(255 255 255 / 0.18);
+  color: #ffffff;
+}
+
+/* Home: the name, what the app is, and the home screen in a phone. */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 1.75rem;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hero h1 span {
+  margin-left: 0.35em;
+  color: var(--gold);
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: var(--on-brand-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.tagline {
+  margin: 0.6rem 0 1.1rem;
+  color: var(--on-brand-muted);
+  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.lead {
+  max-width: 34rem;
+  margin: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.6rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--card);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+.band .button {
+  background: #ffffff;
+  color: #14213d;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--on-brand-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.status::before {
+  content: '';
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgb(252 211 77 / 0.25);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0.75rem clamp(1rem, 5vw, 2.25rem);
+  margin: 2rem 0 0;
+}
+.facts dt {
+  font-size: clamp(1.3rem, 5.5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.facts dd {
+  margin: 0;
+  color: var(--on-brand-muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.phone {
+  width: min(17rem, 72vw);
+  padding: 0.5rem;
+  border-radius: 2.3rem;
+  background: var(--frame);
+  box-shadow:
+    0 0 0 1.5px rgb(255 255 255 / 0.14),
+    0 30px 60px rgb(0 0 0 / 0.35);
+}
+.phone img {
+  width: 100%;
+  border-radius: 1.8rem;
+}
+/* The phone rises from the header's lower edge, which cuts it. */
+.hero .phone {
+  margin: 0 auto -9rem;
+}
+
+.section {
+  padding-block: 3.5rem 0;
+}
+.section > h2,
+.section-head h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.55rem, 4.5vw, 2.1rem);
+  letter-spacing: -0.01em;
+}
+.section-intro {
+  max-width: 40rem;
+  margin: 0 0 1.75rem;
+  color: var(--text-2);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: 1.1rem;
+}
+.cards .card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+}
+.cards .icon {
+  grid-row: span 2;
+}
+.cards h3 {
+  margin-top: 0.1rem;
+}
+.card p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.98rem;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+}
+svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The screenshots, on a band of their own: one row that scrolls sideways and stops at each phone. */
+.look {
+  margin-top: 3.5rem;
+  padding-block: 3rem 1rem;
+  background: var(--surface);
+}
+.shots {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.5rem max(1.25rem, (100% - 68rem) / 2) 2.5rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(1.25rem, (100% - 68rem) / 2);
+}
+.shots li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.shots figure {
+  margin: 0;
+}
+.shots .phone {
+  width: 13.5rem;
+  border-radius: 1.9rem;
+  box-shadow: var(--shadow);
+}
+.shots .phone img {
+  border-radius: 1.45rem;
+}
+.shots figcaption {
+  margin-top: 0.9rem;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Two cards side by side: the book, in the colours of the word of the day, and corrections. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.pair .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.4rem, 4vw, 2.25rem);
+}
+.pair h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+}
+.pair p {
+  margin: 0 0 1.25rem;
+  font-size: 1.0625rem;
+}
+.pair .card > :last-child {
+  margin-bottom: 0;
+}
+.book {
+  border-color: transparent;
+  background: linear-gradient(160deg, var(--feature-a), var(--feature-b));
+  color: #ffffff;
+}
+.book p {
+  color: var(--on-feature-muted);
+}
+.label {
+  margin: 0 0 0.75rem;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.book a {
+  color: #a7f3e4;
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-block: 2rem 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+.footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.footer p {
+  margin: 0;
+}
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+/* Privacy and Support: a short header, then the text on a white sheet that overlaps it. */
+.title {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-block: 1.5rem 6.5rem;
+}
+.title h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6.5vw, 3rem);
+  letter-spacing: -0.015em;
+}
+.title p {
+  max-width: 36rem;
+  margin: 0.6rem 0 0;
+  color: var(--on-brand-muted);
+}
+.sheet {
+  max-width: 48rem;
+  margin: -4.5rem auto 0;
+  padding: clamp(1.4rem, 5vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.sheet > :first-child {
+  margin-top: 0;
+}
+.sheet > :last-child {
+  margin-bottom: 0;
+}
+.sheet h2 {
+  margin: 2.5rem 0 0.6rem;
+  font-size: 1.35rem;
+}
+.sheet p {
+  margin: 0 0 1rem;
+}
+.summary {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 1.1rem;
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+}
+.summary h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+.summary ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.summary li {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+.summary svg {
+  margin-top: 0.2rem;
+}
+.contents {
+  margin-bottom: 0.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.contents h2 {
+  margin: 0 0 0.5rem;
+  color: var(--text-2);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.contents ol {
+  columns: 2 14rem;
+  gap: 2rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.contents li {
+  break-inside: avoid;
+}
+.contents a {
+  display: inline-block;
+  padding-block: 0.45rem;
+}
+
+/* Support: two things to do, then the questions, each opening on a tap. */
+.steps {
+  margin: 0 0 1.25rem;
+  padding-left: 1.3rem;
+  color: var(--text-2);
+}
+.steps li {
+  padding-block: 0.15rem;
+}
+.faq {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.faq details {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--card);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1.1rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.25rem;
+  border-right: 2.5px solid var(--accent);
+  border-bottom: 2.5px solid var(--accent);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.15s ease;
+}
+.faq details[open] summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+.faq details p {
+  margin: 0;
+  padding: 0 1.25rem 1.15rem;
+  color: var(--text-2);
+}
+
+/* The narrowest phones: the two links stay clear of the name, and the feather of the Bengali name. */
+@media (max-width: 23rem) {
+  .band {
+    background-position:
+      right -7rem top 3rem,
+      0 0;
+    background-size:
+      16rem,
+      auto;
+  }
+  .brand {
+    gap: 0.5rem;
+    font-size: 1.1rem;
+  }
+  .brand img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .nav {
+    gap: 0.5rem;
+  }
+  .nav li a {
+    padding-inline: 0.55rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .cards .card {
+    display: block;
+  }
+  .cards h3 {
+    margin-top: 0.9rem;
+  }
+}
+
+@media (min-width: 54rem) {
+  .band {
+    background-position:
+      right -3rem top -1rem,
+      0 0;
+    background-size:
+      30rem,
+      auto;
+  }
+  .hero {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: end;
+    gap: 3rem;
+    padding-top: 2.5rem;
+  }
+  .hero .phone {
+    margin-bottom: -8.5rem;
+  }
+  .hero .copy {
+    align-self: center;
+    padding-bottom: 3.5rem;
+  }
+  .section {
+    padding-top: 4.5rem;
+  }
+}
+
+/* Wide screens show all seven screens in one row, with nothing to scroll. */
+@media (min-width: 72rem) {
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1rem;
+    padding-inline: max(1.25rem, (100% - 84rem) / 2);
+    overflow: visible;
+  }
+  .shots .phone {
+    width: auto;
+    padding: 0.3rem;
+    border-radius: 1.3rem;
+  }
+  .shots .phone img {
+    border-radius: 1.05rem;
+  }
+  .shots figcaption {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .band {
+    border-radius: 0;
+    background: none;
+    color: #000000;
+  }
+  .nav ul,
+  .skip,
+  .footer ul {
+    display: none;
+  }
+  .title {
+    padding-bottom: 1rem;
+  }
+  .title p {
+    color: #000000;
+  }
+  .sheet {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  .faq details {
+    border: 0;
+  }
 }
